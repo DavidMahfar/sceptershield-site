@@ -13,7 +13,10 @@ This folder is the complete website for sceptershield.com. It is plain HTML and 
 | `privacy/index.html` | Privacy page |
 | `404.html` | "Page not found" page |
 | `assets/styles.css` | The one stylesheet every page uses |
-| `assets/favicon.svg`, `assets/apple-touch-icon.png`, `favicon.ico` | Temporary browser icon (navy square, gold "S") |
+| `assets/logo-mark.png` | The crest from the company logo, shown in the header of every page |
+| `assets/logo.png` | The full logo with the company name, transparent background (navy text, so for light backgrounds). Not used by the pages; kept for other uses |
+| `assets/og-image.png` | The logo on white, shown when someone shares a link to the site |
+| `favicon.ico`, `assets/favicon.png`, `assets/apple-touch-icon.png` | Browser tab and phone home-screen icons (the shield from the logo) |
 | `sitemap.xml`, `robots.txt` | Files for search engines |
 | `_headers` | Security settings read by Cloudflare Pages (other hosts ignore it) |
 | `.nojekyll` | Empty file that tells GitHub Pages to publish the folder exactly as it is |
@@ -47,8 +50,6 @@ None of these appear on the site today. Switch each one on only when it is true.
 
 | Item | Where | What to do |
 | --- | --- | --- |
-| Logo | `assets/styles.css` | Change one line |
-| Favicon | `assets/` and the top folder | Replace three image files |
 | CAGE code | `government/index.html` and `index.html` | Fill in the code, delete two marker lines in each file |
 | SAM status | `government/index.html` | Delete two marker lines |
 | Capability statement | `government/index.html` | Add the PDF, delete two marker lines |
@@ -63,26 +64,6 @@ END TODO-ACTIVATE: SAM STATUS -->
 ```
 
 Deleting the first and the last of those lines (and nothing in between) makes the content appear.
-
-### Logo
-
-The header currently shows the company name as text.
-
-1. Save the horizontal logo as `assets/logo-horizontal.svg`. It sits on the navy header, so it needs light (white or gold) artwork with a transparent background. Save the square logo as `assets/logo.svg` so it is on hand for other uses.
-2. Open `assets/styles.css` and search for `TODO-ACTIVATE: LOGO`.
-3. Just below the instructions, change the line `@media not all {` to `@media all {`.
-
-That one change swaps the text for the logo on every page. If the logo looks too small or too large, adjust the `width` and `height` values on the lines just below. To use a different file name, change `logo-horizontal.svg` on the `background` line.
-
-### Favicon
-
-The favicon is the small icon in the browser tab. To replace the temporary one, save your real icon over these three files, keeping the same names:
-
-- `assets/favicon.svg` (square)
-- `assets/apple-touch-icon.png` (180 × 180 pixels)
-- `favicon.ico` in the top folder (32 × 32 pixels)
-
-No page needs editing.
 
 ### CAGE code
 
@@ -108,6 +89,22 @@ In `government/index.html`, search for `TODO-ACTIVATE: CERTIFICATIONS`.
 
 1. Replace each `CERTIFICATION NAME` line with a certification the company actually holds. Add or remove `<li>...</li>` lines as needed.
 2. Delete the two marker lines. A "Certifications" section appears after "Compliance".
+
+## Logo and icons
+
+The header of every page shows the crest from the company logo (`assets/logo-mark.png`) beside the company name, which stays as real text so search engines and screen readers can read it. The crest's gold and navy suit the navy header; the full logo's navy lettering would not show up there.
+
+To update the logo later, save new versions over these files, keeping the same names and roughly the same shapes. No page needs editing.
+
+| File | What it is | Size |
+| --- | --- | --- |
+| `assets/logo-mark.png` | Crest only, transparent background | About 134 × 168 pixels (shown 56 pixels tall) |
+| `assets/og-image.png` | Full logo centred on white, used for link previews | 1200 × 630 pixels |
+| `favicon.ico` | Browser tab icon: the shield only | 16, 32 and 48 pixels |
+| `assets/favicon.png` | Larger browser icon: the shield only, transparent background | 96 × 96 pixels |
+| `assets/apple-touch-icon.png` | Phone home-screen icon: the crest on white | 180 × 180 pixels |
+
+If the crest's new version is a different shape, also change `width="45" height="56"` in the header of each page so the two numbers keep the image's proportions.
 
 ## Changing the contact details
 

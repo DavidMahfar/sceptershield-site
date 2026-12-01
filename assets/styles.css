@@ -134,10 +134,37 @@ a[href^="tel:"] {
 }
 
 .brand {
-  display: inline-block;
-  padding-block: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 0.15rem;
   color: var(--color-on-navy);
   text-decoration: none;
+}
+
+/* The crest from the company logo. The image is assets/logo-mark.png; to use
+   a new version, save it over that file. Its width and height attributes in
+   each page's header keep the layout from shifting while it loads. */
+.brand-mark {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 3.5rem;
+}
+
+@media (max-width: 30rem) {
+  .brand {
+    gap: 0.6rem;
+  }
+
+  .brand-mark {
+    height: 2.75rem;
+  }
+
+  .wordmark {
+    font-size: 1.0625rem;
+    letter-spacing: 0.16em;
+  }
 }
 
 .wordmark {
@@ -151,30 +178,6 @@ a[href^="tel:"] {
 .wordmark-and {
   color: var(--color-gold);
   font-size: 0.72em;
-}
-
-/* TODO-ACTIVATE: LOGO
-   To replace the text wordmark with the logo image on every page:
-   1. Save the horizontal logo as assets/logo-horizontal.svg (it sits on the
-      navy header, so it needs light artwork). Keep the square logo as
-      assets/logo.svg for other uses.
-   2. On the line below, change "not all" to "all". That is the only edit.
-   The company name stays in the page as hidden text for screen readers. */
-@media not all {
-  .brand {
-    width: 15rem;
-    max-width: 100%;
-    height: 2.75rem;
-    background: url("logo-horizontal.svg") left center / contain no-repeat;
-  }
-
-  .brand .wordmark {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
 
 .site-nav ul {
