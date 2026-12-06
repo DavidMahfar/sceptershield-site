@@ -207,6 +207,33 @@ a[href^="tel:"] {
   border-bottom-color: var(--color-gold);
 }
 
+/* Below about 28rem the four links no longer fit on one row at the desktop
+   size, and Contact wraps. Tighten only this range; wider screens stay as they are. */
+@media (max-width: 28rem) {
+  .site-nav {
+    flex: 1 1 100%;
+  }
+
+  .site-nav ul {
+    justify-content: space-between;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+
+  .site-nav a {
+    padding-block: 0.35rem 0.2rem;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+}
+
+/* The wordmark's letter-spacing is one pixel wider than a 320px screen. */
+@media (max-width: 21rem) {
+  .wordmark {
+    letter-spacing: 0.12em;
+  }
+}
+
 /* 5. Buttons and links ----------------------------------------------------- */
 
 a {
