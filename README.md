@@ -13,6 +13,7 @@ This folder is the complete website for sceptershield.com. It is plain HTML and 
 | `privacy/index.html` | Privacy page |
 | `404.html` | "Page not found" page |
 | `assets/styles.css` | The one stylesheet every page uses |
+| `assets/capability-statement.pdf` | Capability statement. Linked from the Home, Government Contracting, and Contact pages |
 | `assets/logo-mark.png` | The crest from the company logo, shown in the header of every page |
 | `assets/logo.png` | The full logo with the company name, transparent background (navy text, so for light backgrounds). Not used by the pages; kept for other uses |
 | `assets/og-image.png` | The logo on white, shown when someone shares a link to the site |
@@ -44,44 +45,34 @@ Open the files in a plain-text code editor such as Visual Studio Code. Avoid Wor
 
 Every item that is waiting to be switched on is marked with the words `TODO-ACTIVATE:`. Use your editor's "find in all files" search for `TODO-ACTIVATE` to see them all.
 
-## Switching on the items that are not ready yet
+## What is already on the site
 
-None of these appear on the site today. Switch each one on only when it is true.
+These facts are published. Change them only when the underlying fact changes, and change every place that shows the same fact.
 
-| Item | Where | What to do |
+| Item | Where it appears | Current text |
 | --- | --- | --- |
-| CAGE code | `government/index.html` and `index.html` | Fill in the code, delete two marker lines in each file |
-| SAM status | `government/index.html` | Delete two marker lines |
-| Capability statement | `government/index.html` | Add the PDF, delete two marker lines |
-| Certifications | `government/index.html` | Fill in the names, delete two marker lines |
+| CAGE code | Home "At a glance" and the Government Contracting company-data table | 27P19 |
+| SAM.gov registration | The same two places | Active (since November 23, 2026; renewal November 14, 2027) |
+| COMMBUYS vendor account | Government Contracting company-data table only | Active |
+| Capability statement | `assets/capability-statement.pdf`, linked from Home, Government Contracting, and Contact | Button label: Download capability statement (PDF) |
+| How to buy | Government Contracting, section `how-to-buy`. The home page links to `government/#how-to-buy` | Purchase order (Net-30) or government purchase card; not on a GSA Schedule |
+| Point of contact title | Government Contracting and Contact | Managing Member |
 
-In the HTML pages, each held-back item sits between two marker lines that look like this:
+The home page leads with federal and Massachusetts buyers. Product examples on the Products page are generic item types. Do not add brand names or authorized-dealer wording.
+
+## Switching on the item that is not ready yet
+
+Certifications do not appear on the site. The block is still marked `TODO-ACTIVATE:` in `government/index.html`. Switch it on only when the company holds a certification you are entitled to name. Do not add past performance, set-aside statuses, a GSA Schedule, ISO, HUBZone, or brand-authorization claims. The site states that the company is not on a GSA Schedule.
+
+In the HTML, the held-back block sits between two marker lines:
 
 ```
-<!-- TODO-ACTIVATE: SAM STATUS. To switch on ... delete this line and the END line below.
+<!-- TODO-ACTIVATE: CERTIFICATIONS. To switch on ... delete this line and the END line below.
   ...the hidden content...
-END TODO-ACTIVATE: SAM STATUS -->
+END TODO-ACTIVATE: CERTIFICATIONS -->
 ```
 
 Deleting the first and the last of those lines (and nothing in between) makes the content appear.
-
-### CAGE code
-
-Two places:
-
-1. `government/index.html`: search for `TODO-ACTIVATE: CAGE CODE (company data table)`. Replace `XXXXX` with the code, then delete the marker line above the row and the `END TODO-ACTIVATE` line below it.
-2. `index.html`: search for `TODO-ACTIVATE: CAGE CODE (home page strip)` and do the same.
-
-### SAM status
-
-Only do this once SAM.gov shows the registration as active.
-
-In `government/index.html`, search for `TODO-ACTIVATE: SAM STATUS` and delete the marker line above the row and the `END TODO-ACTIVATE` line below it. A row reading "SAM.gov registration: Active" appears in the Company data table.
-
-### Capability statement
-
-1. Save the PDF as `assets/capability-statement.pdf`.
-2. In `government/index.html`, search for `TODO-ACTIVATE: CAPABILITY STATEMENT` and delete the two marker lines. A "Download capability statement (PDF)" button appears next to "Request a quote".
 
 ### Certifications
 
@@ -113,11 +104,11 @@ The contact details are repeated on several pages. The reliable way to change on
 | To change | Search for | Appears in |
 | --- | --- | --- |
 | Email address | `admin@sceptershield.com` | Every page (footer), plus the Government Contracting, Contact, and Privacy pages and the hidden company data on the home page |
-| Phone number as shown | `(917) 745-6057` | Government Contracting and Contact pages |
-| Phone number in the tap-to-call link | `+19177456057` | Government Contracting and Contact pages |
+| Phone number as shown | `(917) 745-6057` | Footer of every page, plus the Government Contracting and Contact pages |
+| Phone number in the tap-to-call link | `+19177456057` | Footer of every page, plus the Government Contracting and Contact pages |
 | Phone number in the hidden company data | `+1-917-745-6057` | `index.html` |
 | Contact name | `David Mahfar` | Government Contracting and Contact pages |
-| Contact title | `<dd>Manager</dd>` | Government Contracting and Contact pages. Also edit the description line near the top of `contact/index.html` |
+| Contact title | `<dd>Managing Member</dd>` | Government Contracting and Contact pages. Also edit the description line near the top of `contact/index.html` |
 
 Change all three phone formats together so the number people see matches the number their phone dials.
 

@@ -252,8 +252,13 @@ a:hover {
   margin: 1.75rem 0 0;
 }
 
+.after-actions {
+  margin: 1.15rem 0 0;
+}
+
 .button {
   display: inline-block;
+  max-width: 100%;
   padding: 0.8rem 1.4rem;
   border: var(--rule-accent) solid var(--color-navy);
   border-radius: 2px;
@@ -262,7 +267,9 @@ a:hover {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
+  text-align: center;
   text-decoration: none;
+  white-space: normal;
 }
 
 .button:hover {
@@ -309,6 +316,11 @@ a:hover {
   font-size: var(--text-lede);
 }
 
+.page-intro .meta {
+  max-width: var(--measure);
+  margin-top: 1rem;
+}
+
 .note {
   max-width: var(--measure);
   margin: 1rem 0 0;
@@ -350,6 +362,12 @@ a:hover {
   border-left: var(--rule-thin) solid var(--color-rule);
 }
 
+/* The SAM.gov line is a full sentence, so it spans the strip instead of
+   sitting in a narrow column. */
+.glance-list > .glance-wide {
+  grid-column: 1 / -1;
+}
+
 .glance-list dt {
   color: var(--color-text-muted);
   font-size: var(--text-label);
@@ -386,6 +404,16 @@ a:hover {
 
   .glance-list dd {
     text-align: right;
+  }
+
+  .glance-list > .glance-wide {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .glance-list > .glance-wide dd {
+    text-align: left;
   }
 }
 
