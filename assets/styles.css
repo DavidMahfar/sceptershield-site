@@ -384,15 +384,16 @@ a:hover {
   margin: 0;
 }
 
+/* Six short facts: two rows of three, instead of five across and one left over. */
+@media (min-width: 48rem) {
+  .glance-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .glance-list > div {
   padding: 0.1rem 0.75rem 0.1rem 0.9rem;
   border-left: var(--rule-thin) solid var(--color-rule);
-}
-
-/* The SAM.gov line is a full sentence, so it spans the strip instead of
-   sitting in a narrow column. */
-.glance-list > .glance-wide {
-  grid-column: 1 / -1;
 }
 
 .glance-list dt {
@@ -431,16 +432,6 @@ a:hover {
 
   .glance-list dd {
     text-align: right;
-  }
-
-  .glance-list > .glance-wide {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
-  }
-
-  .glance-list > .glance-wide dd {
-    text-align: left;
   }
 }
 
@@ -595,6 +586,14 @@ a:hover {
 .detail-list .detail-name {
   color: var(--color-navy);
   font-weight: 600;
+}
+
+/* Two addresses under one Email label, admin first and david underneath. */
+.contact-emails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
 }
 
 /* 8. Tables ---------------------------------------------------------------- */

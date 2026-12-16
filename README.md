@@ -52,17 +52,17 @@ These facts are published. Change them only when the underlying fact changes, an
 | Item | Where it appears | Current text |
 | --- | --- | --- |
 | CAGE code | Home "At a glance" and the Government Contracting company-data table | 27P19 |
-| SAM.gov registration | The same two places | Active (since November 23, 2026; renewal November 14, 2027) |
+| SAM.gov registration | The same two places | Active |
 | COMMBUYS vendor account | Government Contracting company-data table only | Active |
 | Capability statement | `assets/capability-statement.pdf`, linked from Home, Government Contracting, and Contact | Button label: Download capability statement (PDF) |
-| How to buy | Government Contracting, section `how-to-buy`. The home page links to `government/#how-to-buy` | Purchase order (Net-30) or government purchase card; not on a GSA Schedule |
+| How to buy | Government Contracting, section `how-to-buy`. The home page links to `government/#how-to-buy` | Purchase order (Net-30). Government purchase card (GPC) accepted. Invoiced by EFT/ACH. No minimum order |
 | Point of contact title | Government Contracting and Contact | Managing Member |
 
 The home page leads with federal and Massachusetts buyers. Product examples on the Products page are generic item types. Do not add brand names or authorized-dealer wording.
 
 ## Switching on the item that is not ready yet
 
-Certifications do not appear on the site. The block is still marked `TODO-ACTIVATE:` in `government/index.html`. Switch it on only when the company holds a certification you are entitled to name. Do not add past performance, set-aside statuses, a GSA Schedule, ISO, HUBZone, or brand-authorization claims. The site states that the company is not on a GSA Schedule.
+Certifications do not appear on the site. The block is still marked `TODO-ACTIVATE:` in `government/index.html`. Switch it on only when the company holds a certification you are entitled to name. Do not add past performance, set-aside statuses, a GSA Schedule, ISO, HUBZone, or brand-authorization claims.
 
 In the HTML, the held-back block sits between two marker lines:
 
@@ -103,7 +103,7 @@ The contact details are repeated on several pages. The reliable way to change on
 
 | To change | Search for | Appears in |
 | --- | --- | --- |
-| Email address | `admin@sceptershield.com` | Every page (footer), plus the Government Contracting, Contact, and Privacy pages and the hidden company data on the home page |
+| Email addresses | `admin@sceptershield.com` and `david@sceptershield.com` | Every page (footer). Also the Government Contracting, Contact, and Privacy pages, the quote buttons on the Contact page, and the hidden company data on the home page. `admin@sceptershield.com` is listed first. `david@sceptershield.com` sits beside it in running text and footers, and underneath it in the contact lists |
 | Phone number as shown | `(917) 745-6057` | Footer of every page, plus the Government Contracting and Contact pages |
 | Phone number in the tap-to-call link | `+19177456057` | Footer of every page, plus the Government Contracting and Contact pages |
 | Phone number in the hidden company data | `+1-917-745-6057` | `index.html` |
@@ -112,7 +112,7 @@ The contact details are repeated on several pages. The reliable way to change on
 
 Change all three phone formats together so the number people see matches the number their phone dials.
 
-The "Email a quote request" button on the Contact page is the long link beginning `mailto:` in `contact/index.html`. Replacing the email address everywhere updates it too.
+The "Email a quote request", "Open in Gmail", and "Open in Outlook" buttons on the Contact page address both inboxes. If an address changes, update it in those links as well as in the visible text.
 
 Do not add a street address. The site deliberately shows only "Boston, Massachusetts".
 
